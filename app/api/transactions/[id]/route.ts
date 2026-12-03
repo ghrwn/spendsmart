@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAuthenticatedUserId } from "@/lib/api-auth";
-import { getDb } from "@/lib/db";
+import { query } from "@/lib/db";
 import { transactionInputSchema } from "@/lib/schemas";
 
 interface RouteContext {
@@ -22,7 +22,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     }
 
     const value = parsed.data;
-    const rows = await getDb().query(
+    const rows = await query(
       `UPDATE transactions
        SET description = $1, amount_in_minor_units = $2, type = $3,
            category = $4, transaction_date = $5::date, updated_at = now()
