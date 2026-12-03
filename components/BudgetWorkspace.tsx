@@ -21,18 +21,53 @@ export default function BudgetWorkspace() {
   const [error,setError]=useState("");
   const [notice,setNotice]=useState("");
 
-  async function load() {
-    setLoading(true); setError("");
-    try {
-      const [b,t]=await Promise.all([
-        fetch("/api/budgets?month="+encodeURIComponent(month),{cache:"no-store"}).then(async r=>{const j=await r.json();if(!r.ok)throw new Error(j.message||"Unable to load budgets.");return j.budgets as Budget[];}),
-        fetch("/api/transactions?month="+encodeURIComponent(month),{cache:"no-store"}).then(async r=>{const j=await r.json();if(!r.ok)throw new Error(j.message||"Unable to load transactions.");return j.transactions as Transaction[];})
-      ]);
-      setBudgets(b); setTransactions(t);
-    } catch(e) { setError(e instanceof Error?e.message:"Unable to load budgets."); }
-    finally { setLoading(false); }
+  async function fetchForMonth(value: string) {
+    const [budgetResponse, transactionResponse] = await Promise.all([
+      fetch("/api/budgets?month=" + encodeURIComponent(value), { cache: "no-store" }),
+      fetch("/api/transactions?month=" + encodeURIComponent(value), { cache: "no-store" }),
+    ]);
+    const [budgetResult, transactionResult] = await Promise.all([
+      budgetResponse.json(),
+      transactionResponse.json(),
+    ]);
+    if (!budgetResponse.ok) throw new Error(budgetResult.message || "Unable to load budgets.");
+    if (!transactionResponse.ok) throw new Error(transactionResult.message || "Unable to load transactions.");
+    return {
+      budgets: budgetResult.budgets as Budget[],
+      transactions: transactionResult.transactions as Transaction[],
+    };
   }
-  useEffect(()=>{void load();},[month]);
+
+  async function load() {
+    setLoading(true);
+    setError("");
+    try {
+      const result = await fetchForMonth(month);
+      setBudgets(result.budgets);
+      setTransactions(result.transactions);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Unable to load budgets.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    let active = true;
+    fetchForMonth(month)
+      .then((result) => {
+        if (!active) return;
+        setBudgets(result.budgets);
+        setTransactions(result.transactions);
+      })
+      .catch((e: unknown) => {
+        if (active) setError(e instanceof Error ? e.message : "Unable to load budgets.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, [month]);
 
   const existingCategories=useMemo(()=>new Set(budgets.map(b=>b.category)),[budgets]);
   const available=categories.filter(c=>!existingCategories.has(c)||budgets.some(b=>b.id===editingId&&b.category===c));
@@ -64,7 +99,7 @@ export default function BudgetWorkspace() {
 
   return <div>
     <PageHeading eyebrow="Plan with intention" title="Monthly budgets" description="Set a limit for the categories that matter to you, then compare your plan with actual spending." />
-    <div className="mb-6 flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between"><div><label htmlFor="budget-month" className="block text-sm font-bold text-slate-900">Budget month</label><p className="mt-1 text-xs text-slate-500">Each category can have one budget per month.</p></div><input id="budget-month" type="month" value={month} onChange={e=>{setMonth(e.target.value);reset();}} className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold" /></div>
+    <div className="mb-6 flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between"><div><label htmlFor="budget-month" className="block text-sm font-bold text-slate-900">Budget month</label><p className="mt-1 text-xs text-slate-500">Each category can have one budget per month.</p></div><input id="budget-month" type="month" value={month} onChange={e=>{setLoading(true);setError("");setMonth(e.target.value);reset();}} className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold" /></div>
     {error&&<div className="mb-4"><InlineNotice tone="error">{error}</InlineNotice></div>}{notice&&<div className="mb-4"><InlineNotice tone="success">{notice}</InlineNotice></div>}
     <div className="grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><h2 className="text-lg font-bold">{editingId?"Update budget":"Create a budget"}</h2><p className="mt-1 text-sm text-slate-500">{formatMonthLabel(month)}</p>

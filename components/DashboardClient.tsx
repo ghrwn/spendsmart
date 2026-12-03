@@ -31,9 +31,6 @@ export default function DashboardClient({ name }: { name: string }) {
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
-    setError("");
-
     Promise.all([
       fetch("/api/transactions?month=" + encodeURIComponent(month), { cache: "no-store" }).then(async (r) => {
         const j = await r.json();
@@ -94,7 +91,7 @@ export default function DashboardClient({ name }: { name: string }) {
           <label htmlFor="dashboard-month" className="block text-sm font-bold text-slate-900">Reporting month</label>
           <p className="mt-1 text-xs text-slate-500">Summaries and budget progress update when you change this month.</p>
         </div>
-        <input id="dashboard-month" type="month" value={month} onChange={(e) => setMonth(e.target.value)} className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-emerald-700" />
+        <input id="dashboard-month" type="month" value={month} onChange={(e) => { setLoading(true); setError(""); setMonth(e.target.value); }} className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-emerald-700" />
       </div>
 
       {error && <div className="mb-6"><InlineNotice tone="error">{error}</InlineNotice></div>}
