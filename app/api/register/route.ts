@@ -1,6 +1,6 @@
 import { hash } from "bcryptjs";
 import { NextRequest, NextResponse } from "next/server";
-import { getDb } from "@/lib/db";
+import { query } from "@/lib/db";
 import { registrationSchema } from "@/lib/schemas";
 
 export async function POST(request: NextRequest) {
@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
 
     const email = parsed.data.email.trim().toLowerCase();
     const passwordHash = await hash(parsed.data.password, 12);
-    const rows = await getDb().query(
+    const rows = await query(
       "INSERT INTO users (full_name, email, password_hash) VALUES ($1, $2, $3) ON CONFLICT (email) DO NOTHING RETURNING id::text AS id, full_name AS \"fullName\", email",
       [parsed.data.fullName, email, passwordHash],
     );
