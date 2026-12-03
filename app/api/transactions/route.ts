@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
             selectTransactions + " WHERE user_id = $1 AND to_char(transaction_date, 'YYYY-MM') = $2 ORDER BY transaction_date DESC, created_at DESC",
             [userId, month],
           )
-        : await getDb().query(
+        : await query(
             selectTransactions + " WHERE user_id = $1 ORDER BY transaction_date DESC, created_at DESC",
             [userId],
           );
@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
     }
 
     const value = parsed.data;
-    const rows = await getDb().query(
+    const rows = await query(
       `INSERT INTO transactions
         (user_id, description, amount_in_minor_units, type, category, transaction_date)
        VALUES ($1, $2, $3, $4, $5, $6::date)
