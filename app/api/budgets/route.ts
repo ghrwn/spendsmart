@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
             selectBudgets + " WHERE user_id = $1 AND month = $2 ORDER BY category",
             [userId, month],
           )
-        : await getDb().query(
+        : await query(
             selectBudgets + " WHERE user_id = $1 ORDER BY month DESC, category",
             [userId],
           );
@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
     }
 
     const value = parsed.data;
-    const rows = await getDb().query(
+    const rows = await query(
       `INSERT INTO budgets (user_id, category, month, limit_in_minor_units)
        VALUES ($1, $2, $3, $4)
        ON CONFLICT (user_id, category, month) DO NOTHING
