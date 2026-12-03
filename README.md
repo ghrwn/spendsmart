@@ -48,7 +48,7 @@ SpendSmart is designed for everyday earners, students, and households who want a
 
    Generate an Auth.js secret with `npx auth secret`. Never commit `.env.local`.
 
-5. Run the SQL in `db/schema.sql` once in the Neon SQL Editor.
+5. Apply the database schema with `npm run db:setup`. The script reads `DATABASE_URL` from `.env.local` or the Vercel environment and applies `db/schema.sql`.
 6. Start the app:
 
    ```bash
@@ -95,7 +95,7 @@ Amounts are represented in minor currency units (centavos) as integers. The API 
 - `transactions`: user owner, description, positive amount in centavos, income/expense type, category, date.
 - `budgets`: user owner, category, month, positive limit in centavos. One budget per user/category/month.
 
-See `db/schema.sql` for the complete PostgreSQL schema and indexes.
+See `db/schema.sql` for the complete PostgreSQL schema and indexes. Run `npm run db:setup` after connecting Neon to create the tables.
 
 ## Quality checks
 
