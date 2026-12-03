@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAuthenticatedUserId } from "@/lib/api-auth";
-import { getDb } from "@/lib/db";
+import { query } from "@/lib/db";
 import { budgetInputSchema } from "@/lib/schemas";
 
 const selectBudgets = `SELECT
@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
     const month = request.nextUrl.searchParams.get("month");
     const rows =
       month && /^\d{4}-(0[1-9]|1[0-2])$/.test(month)
-        ? await getDb().query(
+        ? await query(
             selectBudgets + " WHERE user_id = $1 AND month = $2 ORDER BY category",
             [userId, month],
           )
