@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAuthenticatedUserId } from "@/lib/api-auth";
-import { getDb } from "@/lib/db";
+import { query } from "@/lib/db";
 import { budgetInputSchema } from "@/lib/schemas";
 
 interface RouteContext {
@@ -22,7 +22,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     }
 
     const value = parsed.data;
-    const rows = await getDb().query(
+    const rows = await query(
       `UPDATE budgets
        SET category = $1, month = $2, limit_in_minor_units = $3, updated_at = now()
        WHERE id = $4::uuid AND user_id = $5
