@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAuthenticatedUserId } from "@/lib/api-auth";
-import { getDb } from "@/lib/db";
+import { query } from "@/lib/db";
 import { profileInputSchema } from "@/lib/schemas";
 
 export async function GET() {
@@ -10,7 +10,7 @@ export async function GET() {
   }
 
   try {
-    const rows = await getDb().query(
+    const rows = await query(
       'SELECT id::text AS id, full_name AS "fullName", email, created_at AS "createdAt" FROM users WHERE id = $1::uuid LIMIT 1',
       [userId],
     );
