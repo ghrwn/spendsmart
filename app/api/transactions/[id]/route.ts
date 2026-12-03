@@ -51,7 +51,7 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
 
   try {
     const { id } = await context.params;
-    const rows = await getDb().query(
+    const rows = await query(
       "DELETE FROM transactions WHERE id = $1::uuid AND user_id = $2 RETURNING id::text AS id",
       [id, userId],
     );
