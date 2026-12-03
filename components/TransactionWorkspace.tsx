@@ -31,20 +31,35 @@ export default function TransactionWorkspace() {
   const [category, setCategory] = useState("Food");
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
 
+  async function fetchRows(): Promise<Transaction[]> {
+    const response = await fetch("/api/transactions", { cache: "no-store" });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.message || "Unable to load transactions.");
+    return result.transactions as Transaction[];
+  }
+
   async function load() {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch("/api/transactions", { cache: "no-store" });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.message || "Unable to load transactions.");
-      setRows(result.transactions as Transaction[]);
+      setRows(await fetchRows());
     } catch (e) {
       setError(e instanceof Error ? e.message : "Unable to load transactions.");
-    } finally { setLoading(false); }
+    } finally {
+      setLoading(false);
+    }
   }
 
-  useEffect(() => { void load(); }, []);
+  useEffect(() => {
+    let active = true;
+    fetchRows()
+      .then((data) => { if (active) setRows(data); })
+      .catch((e: unknown) => {
+        if (active) setError(e instanceof Error ? e.message : "Unable to load transactions.");
+      })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
 
   const visibleRows = useMemo(() => rows.filter((row) => {
     const text = (row.description + " " + row.category).toLowerCase();
