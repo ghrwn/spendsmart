@@ -1,7 +1,8 @@
-import { loadEnvConfig } from "@next/env";
+import nextEnv from "@next/env";
 import { Pool } from "@neondatabase/serverless";
 import { readFile } from "node:fs/promises";
 
+const { loadEnvConfig } = nextEnv;
 loadEnvConfig(process.cwd());
 
 const connectionString = process.env.DATABASE_URL;
