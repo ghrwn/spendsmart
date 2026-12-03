@@ -2,7 +2,7 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { compare } from "bcryptjs";
 import { z } from "zod";
-import { getDb } from "@/lib/db";
+import { query } from "@/lib/db";
 import authConfig from "./auth.config";
 
 const credentialsSchema = z.object({
@@ -23,7 +23,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const parsed = credentialsSchema.safeParse(credentials);
         if (!parsed.success) return null;
 
-        const rows = await getDb().query(
+        const rows = await query(
           "SELECT id::text AS id, full_name, email, password_hash FROM users WHERE lower(email) = lower($1) LIMIT 1",
           [parsed.data.email],
         );
