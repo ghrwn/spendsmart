@@ -1,34 +1,118 @@
 # SpendSmart
 
-SpendSmart is a personal budget tracker that helps users manage their income, expenses, and monthly budgets. It aims to make tracking personal finances simple and understandable through an organized dashboard.
+SpendSmart is a personal finance workspace for people who want a simpler way to understand where their money goes. It helps users record income and expenses, organize activity by category, set monthly spending limits, and review how their plan compares with actual spending.
 
-## Project Purpose
+## Intended users and value
 
-The purpose of SpendSmart is to help individuals monitor where their money goes, organize their spending, and make better financial decisions.
+SpendSmart is designed for everyday earners, students, and households who want a practical monthly view of their finances without needing a complex accounting system. Its core value is a clear routine: record transactions, set category limits, and review the month.
 
-## Planned Features
+## Features
 
-- Record income and expenses.
-- Categorize transactions.
-- Set monthly budgets.
-- View spending summaries through a dashboard.
+- Email/password sign-up and login using Auth.js v5 Credentials.
+- Protected dashboard, transactions, budgets, and profile workspace.
+- User-owned transaction Create, Read, Update, and Delete.
+- User-owned monthly budget Create, Read, Update, and Delete.
+- Monthly dashboard selector with income, expenses, net balance, recent activity, and budget progress.
+- Search and type filtering for transactions.
+- Profile name update.
+- Field validation, loading states, empty states, and accessible feedback.
 
-## Technology Stack
+## Technology
 
-- Next.js
+- Next.js App Router and React
 - TypeScript
 - Tailwind CSS
-- React
-- Git and GitHub
+- Auth.js v5 Credentials with JWT sessions
+- Neon PostgreSQL using `@neondatabase/serverless`
+- Vercel deployment
 
-## Team Members
+## Local setup
 
-- Herwin Gaela
+1. Install Node.js 20 or newer.
+2. Clone the repository and install dependencies:
 
-## Project Description
+   ```bash
+   git clone https://github.com/ghrwn/spendsmart.git
+   cd spendsmart
+   npm install
+   ```
 
-An individual personal finance application designed to help users track income, expenses, and monthly budgets.
+3. Create a Neon PostgreSQL database and copy its connection string.
+4. Copy `.env.example` to `.env.local` and set:
 
-## Development Workflow
+   ```env
+   DATABASE_URL=your_neon_connection_string
+   AUTH_SECRET=your_random_auth_secret
+   AUTH_TRUST_HOST=true
+   ```
 
-SpendSmart uses Git feature branches and pull requests to organize development work. Changes are reviewed before being merged into the protected main branch.
+   Generate an Auth.js secret with `npx auth secret`. Never commit `.env.local`.
+
+5. Run the SQL in `db/schema.sql` once in the Neon SQL Editor.
+6. Start the app:
+
+   ```bash
+   npm run dev
+   ```
+
+7. Open http://localhost:3000, create an account, and sign in.
+
+## Deployment
+
+Connect `ghrwn/spendsmart` to Vercel. Add `DATABASE_URL`, `AUTH_SECRET`, and `AUTH_TRUST_HOST=true` to Development, Preview, and Production environments. Run the SQL in `db/schema.sql` in the connected Neon database before testing sign-up or database-backed routes. Preview deployments are created for feature branches; merge reviewed work to `main` for production.
+
+## Route map
+
+| Route | Access | Purpose |
+|---|---|---|
+| `/` | Public | Product overview and entry point |
+| `/register` | Public | Create an account |
+| `/login` | Public | Authenticate with email/password |
+| `/dashboard` | Signed in | Monthly summary, activity, and budget progress |
+| `/transactions` | Signed in | Transaction CRUD, search, and filtering |
+| `/budgets` | Signed in | Monthly category budget CRUD |
+| `/profile` | Signed in | View and update account name |
+
+## API documentation
+
+All private endpoints require a valid Auth.js session. Each query scopes records by the authenticated user ID.
+
+| Method | Endpoint | Operation |
+|---|---|---|
+| POST | `/api/register` | Create a user account |
+| GET, POST | `/api/transactions` | List and create transactions; optional `?month=YYYY-MM` |
+| PUT, DELETE | `/api/transactions/:id` | Update or delete an owned transaction |
+| GET, POST | `/api/budgets` | List and create budgets; optional `?month=YYYY-MM` |
+| PUT, DELETE | `/api/budgets/:id` | Update or delete an owned budget |
+| GET, PUT | `/api/profile` | Read and update the signed-in profile |
+| GET | `/api/health` | Check database connectivity |
+
+Amounts are represented in minor currency units (centavos) as integers. The API validates request bodies with Zod and returns appropriate 400, 401, 404, 409, or 500 responses.
+
+## Data model
+
+- `users`: email identity, display name, password hash, timestamps.
+- `transactions`: user owner, description, positive amount in centavos, income/expense type, category, date.
+- `budgets`: user owner, category, month, positive limit in centavos. One budget per user/category/month.
+
+See `db/schema.sql` for the complete PostgreSQL schema and indexes.
+
+## Quality checks
+
+```bash
+npm run lint
+npm run build
+```
+
+Manually verify registration/login/logout, protected routes, transaction CRUD, budget CRUD, profile updates, mobile navigation, and empty/error states. Run Lighthouse in Chrome DevTools using mobile emulation and record Performance, Accessibility, Best Practices, and SEO scores before final submission.
+
+## Known issues and opportunities
+
+- The schema must be applied to the connected Neon database before registration and API operations can use real persistence.
+- Add automated integration tests for authentication and user-ownership boundaries.
+- Add CSV export, recurring transactions, and more detailed spending trends as future enhancements.
+- Run a final WCAG AA/AAA contrast review and mobile Lighthouse audit before release.
+
+## Project maintainer
+
+- Herwin Vincent Gaela
