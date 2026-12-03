@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import LoginForm from "@/components/LoginForm";
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ interface LoginPageProps {
   searchParams: Promise<{ created?: string }>;
 }
 
-export default async function LoginPage({ searchParams }: LoginPageProps) {
+async function LoginContent({ searchParams }: LoginPageProps) {
   const params = await searchParams;
   return (
     <main className="mx-auto grid min-h-[calc(100vh-80px)] max-w-6xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-2">
@@ -33,5 +34,13 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         <p className="mt-6 text-center text-sm text-slate-600">New to SpendSmart? <Link href="/register" className="font-bold text-emerald-800 hover:underline">Create an account</Link></p>
       </section>
     </main>
+  );
+}
+
+export default function LoginPage({ searchParams }: LoginPageProps) {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-6xl px-5 py-16 text-sm text-slate-500" aria-busy="true">Loading sign-in…</div>}>
+      <LoginContent searchParams={searchParams} />
+    </Suspense>
   );
 }
