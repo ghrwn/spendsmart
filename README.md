@@ -59,7 +59,15 @@ SpendSmart is designed for everyday earners, students, and households who want a
 
 ## Deployment
 
-Connect `ghrwn/spendsmart` to Vercel. Add `DATABASE_URL`, `AUTH_SECRET`, and `AUTH_TRUST_HOST=true` to Development, Preview, and Production environments. Run the SQL in `db/schema.sql` in the connected Neon database before testing sign-up or database-backed routes. Preview deployments are created for feature branches; merge reviewed work to `main` for production.
+Connect `ghrwn/spendsmart` to Vercel. From the repository folder, link the Vercel project and provision the Neon Marketplace resource on the free tier:
+
+```bash
+vercel login
+vercel link --project spendsmart --scope pack-go
+vercel integration add neon --name spendsmart-db --meta region=sin1 --billing-plan free
+```
+
+The integration connects Neon to the linked SpendSmart Vercel project and adds the database connection environment variables. Ensure `DATABASE_URL`, `AUTH_SECRET`, and `AUTH_TRUST_HOST=true` are present for Development, Preview, and Production. For local setup, pull the linked environment with `vercel env pull .env.local`. After the database is connected, apply the schema with `npm run db:setup`. Preview deployments are created for feature branches; merge reviewed work to `main` for production.
 
 ## Route map
 
