@@ -39,7 +39,7 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ message: "Please provide a name between 2 and 80 characters." }, { status: 400 });
     }
 
-    const rows = await getDb().query(
+    const rows = await query(
       'UPDATE users SET full_name = $1, updated_at = now() WHERE id = $2::uuid RETURNING id::text AS id, full_name AS "fullName", email',
       [parsed.data.fullName, userId],
     );
