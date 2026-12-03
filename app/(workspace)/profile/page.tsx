@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { auth } from "@/auth";
 import ProfileWorkspace from "@/components/ProfileWorkspace";
 
@@ -7,12 +8,20 @@ export const metadata: Metadata = {
   description: "Manage your SpendSmart account profile.",
 };
 
-export default async function ProfilePage() {
+async function ProfileContent() {
   const session = await auth();
   return (
     <ProfileWorkspace
       initialName={session?.user?.name ?? ""}
       initialEmail={session?.user?.email ?? ""}
     />
+  );
+}
+
+export default function ProfilePage() {
+  return (
+    <Suspense fallback={<p className="py-10 text-sm text-slate-500" aria-busy="true">Loading your profile…</p>}>
+      <ProfileContent />
+    </Suspense>
   );
 }
