@@ -1,7 +1,8 @@
-import { auth } from "./auth";
+import NextAuth from "next-auth";
+import authConfig from "./auth.config";
 
-// Next.js 16 request proxy. The protected-path policy lives in auth.config.ts.
-export const proxy = auth;
+// Keep the request proxy independent of database and password-hashing modules.
+export const { auth: proxy } = NextAuth(authConfig);
 
 export const config = {
   matcher: [
