@@ -1,8 +1,13 @@
 import NextAuth from "next-auth";
+import type { NextRequest } from "next/server";
 import authConfig from "./auth.config";
 
 // Keep the request proxy independent of database and password-hashing modules.
-export const { auth: proxy } = NextAuth(authConfig);
+const { auth } = NextAuth(authConfig);
+
+export function proxy(request: NextRequest) {
+  return auth(request);
+}
 
 export const config = {
   matcher: [
