@@ -140,10 +140,10 @@ Mobile Lighthouse results from the hosted preview:
 | Public landing page | 99 | 100 | 100 | 60 |
 | Protected dashboard | 96 | 100 | 100 | 60 |
 
-The preview's SEO audit reports `X-Robots-Tag: noindex`, which is expected for a preview deployment. Re-run the public landing-page Lighthouse audit on production after release. After the landing-page color adjustments, a fresh Chrome DevTools CSS Overview capture no longer displayed a Contrast issues section. The dashboard's remaining low-contrast combinations were also adjusted: workspace labels and helper text now use darker slate text, navigation number badges use darker text, and the primary dashboard action uses a darker green background. A fresh CSS Overview capture on `/dashboard` no longer displayed the Contrast issues section. Text and action colors on Transactions, Budgets, and Profile have also been adjusted for stronger contrast. Re-run CSS Overview on these views to confirm the new combinations are clear.
+The preview's SEO audit reports `X-Robots-Tag: noindex`, which is expected for a preview deployment. Re-run the public landing-page Lighthouse audit on production after release. After the landing-page color adjustments, a fresh Chrome DevTools CSS Overview capture no longer displayed a Contrast issues section. The dashboard's remaining low-contrast combinations were also adjusted: workspace labels and helper text now use darker slate text, navigation number badges use darker text, and the primary dashboard action uses a darker green background. A fresh CSS Overview capture on `/dashboard` no longer displayed the Contrast issues section. Text and action colors on Transactions, Budgets, and Profile were adjusted for stronger contrast. The user rechecked these three views in Chrome DevTools CSS Overview after the latest deployment and confirmed the contrast issues were cleared.
 
 ## Known issues and opportunities
 
 - Automated integration tests for authentication and user-ownership boundaries have not yet been added.
-- Re-run the Chrome DevTools CSS Overview check on Transactions, Budgets, and Profile after the latest deployment, then run mobile Lighthouse on the production deployment before marking release verification complete.
+- The user rechecked the Chrome DevTools CSS Overview on Transactions, Budgets, and Profile after the latest deployment and reported no remaining contrast issues. Repeat the mobile Lighthouse audit on production after release.
 - Add CSV export, recurring transactions, and more detailed spending trends as future enhancements.
