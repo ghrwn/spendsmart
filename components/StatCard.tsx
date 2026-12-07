@@ -7,7 +7,7 @@ interface StatCardProps {
 
 const tones = {
   green: "text-emerald-800 bg-emerald-50",
-  rose: "text-rose-700 bg-rose-50",
+  rose: "text-rose-900 bg-rose-50",
   slate: "text-slate-900 bg-slate-100",
 };
 
@@ -19,7 +19,7 @@ export default function StatCard({ label, value, hint, tone = "slate" }: StatCar
         <span className={"rounded-lg px-2.5 py-1 text-xs font-bold " + tones[tone]}>{tone === "green" ? "INCOME" : tone === "rose" ? "EXPENSE" : "SUMMARY"}</span>
       </div>
       <p className="mt-4 break-words text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">{value}</p>
-      <p className="mt-2 text-xs leading-5 text-slate-500">{hint}</p>
+      <p className="mt-2 text-xs leading-5 text-slate-700">{hint}</p>
     </article>
   );
 }
