@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://" + (process.env.VERCEL_URL ?? "spendsmart.vercel.app")),
+  metadataBase: new URL("https://spendsmart-pack-go.vercel.app"),
   title: {
     default: "SpendSmart | Personal Finance, Made Clear",
     template: "%s | SpendSmart",
