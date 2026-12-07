@@ -71,7 +71,7 @@ vercel link --project spendsmart --scope pack-go
 vercel integration add neon --name spendsmart-db --meta region=sin1 --billing-plan free
 ```
 
-The integration connects Neon to the linked SpendSmart Vercel project and adds the database connection environment variables. Ensure `DATABASE_URL`, `AUTH_SECRET`, and `AUTH_TRUST_HOST=true` are present for Development, Preview, and Production. For local setup, pull the linked environment with `vercel env pull .env.local`. After the database is connected, apply the schema with `npm run db:setup`. Preview deployments are created for feature branches; merge reviewed work to `main` for production.
+The integration connects Neon to the linked SpendSmart Vercel project and adds the database connection environment variables. Ensure `DATABASE_URL`, `AUTH_SECRET`, and `AUTH_TRUST_HOST=true` are present for Development, Preview, and Production. For local setup, pull the linked environment with `vercel env pull .env.local`. After the database is connected, apply the schema with `npm run db:setup`. Preview deployments are created for feature branches; merge reviewed work to `main` for production. The current production application is available at https://spendsmart-pack-go.vercel.app.
 
 ## Grader access
 
@@ -133,17 +133,18 @@ The following checks have passed on the feature branch:
 - Budget create, read, update, and delete were verified; spending and remaining totals recalculated from transactions.
 - Profile load and update were verified locally and on the hosted preview.
 
-Mobile Lighthouse results from the hosted preview:
+Mobile Lighthouse results from the hosted preview only (these must not be reported as production results):
 
 | Page | Performance | Accessibility | Best Practices | SEO |
 |---|---:|---:|---:|---:|
 | Public landing page | 99 | 100 | 100 | 60 |
 | Protected dashboard | 96 | 100 | 100 | 60 |
 
-The preview's SEO audit reports `X-Robots-Tag: noindex`, which is expected for a preview deployment. Re-run the public landing-page Lighthouse audit on production after release. After the landing-page color adjustments, a fresh Chrome DevTools CSS Overview capture no longer displayed a Contrast issues section. The dashboard's remaining low-contrast combinations were also adjusted: workspace labels and helper text now use darker slate text, navigation number badges use darker text, and the primary dashboard action uses a darker green background. A fresh CSS Overview capture on `/dashboard` no longer displayed the Contrast issues section. Text and action colors on Transactions, Budgets, and Profile were adjusted for stronger contrast. The user rechecked these three views in Chrome DevTools CSS Overview after the latest deployment and confirmed the contrast issues were cleared.
+The preview's SEO audit reports `X-Robots-Tag: noindex`, which is expected for a preview deployment. These are preview measurements and must not be presented as production Lighthouse results. After the color adjustments, Chrome DevTools CSS Overview was rechecked on the landing page, Dashboard, Transactions, Budgets, and Profile, with no remaining Contrast issues reported.
 
 ## Known issues and opportunities
 
 - Automated integration tests for authentication and user-ownership boundaries have not yet been added.
-- The user rechecked the Chrome DevTools CSS Overview on Transactions, Budgets, and Profile after the latest deployment and reported no remaining contrast issues. Repeat the mobile Lighthouse audit on production after release.
+- The production release is live at https://spendsmart-pack-go.vercel.app. Production smoke checks confirmed the homepage, registration, and login pages load; `/api/health` reports `status: ok` and `database: connected`; signed-out users see the sign-in screen on protected pages; and private transaction/budget APIs return 401 without a session.
+- A mobile Lighthouse audit still needs to be run against the production URL before its scores are reported in Canvas. The Lighthouse table above contains preview results only.
 - Add CSV export, recurring transactions, and more detailed spending trends as future enhancements.
