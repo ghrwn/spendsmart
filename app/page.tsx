@@ -31,7 +31,7 @@ export default function HomePage() {
               SpendSmart gives everyday earners a calmer way to record spending, follow monthly budgets, and make decisions with a clearer picture of their finances.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/register" className="rounded-full bg-emerald-500 px-7 py-3.5 text-sm font-extrabold text-emerald-950 shadow-lg shadow-emerald-950/30 transition hover:bg-emerald-400">Create your free account</Link>
+              <Link href="/register" className="rounded-full bg-emerald-400 px-7 py-3.5 text-sm font-extrabold text-emerald-950 shadow-lg shadow-emerald-950/30 transition hover:bg-emerald-300">Create your free account</Link>
               <Link href="/login" className="rounded-full border border-white/25 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">Log in</Link>
             </div>
             <p className="mt-5 text-xs text-slate-400">A simple workspace for income, expenses, and monthly plans.</p>
@@ -49,9 +49,9 @@ export default function HomePage() {
                 </div>
                 <div className="mt-3 rounded-2xl border border-slate-200 bg-white p-5">
                   <p className="text-sm font-bold text-slate-800">Monthly category budget</p>
-                  <div className="mt-4 flex justify-between text-sm"><span className="font-semibold">Food</span><span className="text-slate-500">₱3,200 / ₱5,000</span></div>
+                  <div className="mt-4 flex justify-between text-sm"><span className="font-semibold">Food</span><span className="text-slate-700">₱3,200 / ₱5,000</span></div>
                   <div className="mt-2 h-3 overflow-hidden rounded-full bg-slate-100"><div className="h-full w-[64%] rounded-full bg-emerald-600" /></div>
-                  <p className="mt-2 text-xs text-slate-500">₱1,800 remaining this month</p>
+                  <p className="mt-2 text-xs text-slate-700">₱1,800 remaining this month</p>
                 </div>
                 <div className="mt-3 grid grid-cols-3 gap-2">
                   {["Track","Plan","Review"].map((value,index)=><div key={value} className="rounded-xl bg-white p-3 text-center"><span className="block text-[10px] font-bold text-emerald-800">0{index+1}</span><span className="mt-1 block text-xs font-bold text-slate-700">{value}</span></div>)}
@@ -66,8 +66,8 @@ export default function HomePage() {
         <div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-800">A little more clarity</p><h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Make your money easier to understand.</h2><p className="mt-4 text-base leading-7 text-slate-600">SpendSmart brings everyday money decisions into a straightforward routine. Start with what you earn and spend, then use the monthly view to make a plan that feels realistic.</p></div>
         <div className="mt-10 grid gap-5 md:grid-cols-3">{features.map((feature)=><article key={feature.number} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><p className="text-xs font-extrabold tracking-wide text-emerald-800">{feature.number}</p><h3 className="mt-5 text-lg font-bold text-slate-950">{feature.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{feature.description}</p></article>)}</div>
       </section>
-      <section className="border-t border-slate-200 bg-white"><div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between"><div><h2 className="text-2xl font-extrabold text-slate-950">Start with one month.</h2><p className="mt-2 text-sm text-slate-600">A few useful entries are enough to make the picture clearer.</p></div><Link href="/register" className="w-fit rounded-full bg-emerald-700 px-6 py-3 text-sm font-bold text-white hover:bg-emerald-800">Get started</Link></div></section>
-      <footer className="bg-slate-950 px-5 py-7 text-center text-xs text-slate-400">SpendSmart · Personal finance, made clear</footer>
+      <section className="border-t border-slate-200 bg-white"><div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between"><div><h2 className="text-2xl font-extrabold text-slate-950">Start with one month.</h2><p className="mt-2 text-sm text-slate-600">A few useful entries are enough to make the picture clearer.</p></div><Link href="/register" className="w-fit rounded-full bg-emerald-900 px-6 py-3 text-sm font-bold text-white hover:bg-emerald-950">Get started</Link></div></section>
+      <footer className="bg-slate-950 px-5 py-7 text-center text-xs text-slate-300">SpendSmart · Personal finance, made clear</footer>
     </main>
   );
 }
