@@ -140,10 +140,10 @@ Mobile Lighthouse results from the hosted preview:
 | Public landing page | 99 | 100 | 100 | 60 |
 | Protected dashboard | 96 | 100 | 100 | 60 |
 
-The preview's SEO audit reports `X-Robots-Tag: noindex`, which is expected for a preview deployment. Re-run the public landing-page Lighthouse audit on production after release. A separate WCAG AA/AAA contrast review using Chrome DevTools CSS Overview is still required.
+The preview's SEO audit reports `X-Robots-Tag: noindex`, which is expected for a preview deployment. Re-run the public landing-page Lighthouse audit on production after release. After the landing-page color adjustments, a fresh Chrome DevTools CSS Overview capture no longer displayed a Contrast issues section. Repeat this check on the authenticated workspace views before release.
 
 ## Known issues and opportunities
 
 - Automated integration tests for authentication and user-ownership boundaries have not yet been added.
-- Run the final WCAG AA/AAA contrast review and repeat mobile Lighthouse on the production deployment before marking release verification complete.
+- Repeat the Chrome DevTools CSS Overview check on the authenticated workspace views and run mobile Lighthouse on the production deployment before marking release verification complete.
 - Add CSV export, recurring transactions, and more detailed spending trends as future enhancements.
