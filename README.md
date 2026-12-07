@@ -142,9 +142,17 @@ Mobile Lighthouse results from the hosted preview only (these must not be report
 
 The preview's SEO audit reports `X-Robots-Tag: noindex`, which is expected for a preview deployment. These are preview measurements and must not be presented as production Lighthouse results. After the color adjustments, Chrome DevTools CSS Overview was rechecked on the landing page, Dashboard, Transactions, Budgets, and Profile, with no remaining Contrast issues reported.
 
+Production mobile Lighthouse results for the public landing page at https://spendsmart-pack-go.vercel.app:
+
+| Page | Performance | Accessibility | Best Practices | SEO |
+|---|---:|---:|---:|---:|
+| Production landing page | 99 | 100 | 100 | 60 |
+
+Accessibility and Best Practices were the strongest categories at 100 each; SEO was the weakest at 60, while Performance scored 99.
+
 ## Known issues and opportunities
 
 - Automated integration tests for authentication and user-ownership boundaries have not yet been added.
 - The production release is live at https://spendsmart-pack-go.vercel.app. Production smoke checks confirmed the homepage, registration, and login pages load; `/api/health` reports `status: ok` and `database: connected`; signed-out users see the sign-in screen on protected pages; and private transaction/budget APIs return 401 without a session.
-- A mobile Lighthouse audit still needs to be run against the production URL before its scores are reported in Canvas. The Lighthouse table above contains preview results only.
+- The production mobile Lighthouse audit is recorded above. SEO scored 60 and should be investigated as a possible improvement; the available screenshot showed category scores but not the individual failed SEO audits.
 - Add CSV export, recurring transactions, and more detailed spending trends as future enhancements.
