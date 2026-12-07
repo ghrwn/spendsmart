@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAuthenticatedUserId } from "@/lib/api-auth";
 import { query } from "@/lib/db";
 import { transactionInputSchema } from "@/lib/schemas";
+import { z } from "zod";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -15,6 +16,9 @@ export async function PUT(request: NextRequest, context: RouteContext) {
 
   try {
     const { id } = await context.params;
+    if (!z.uuid().safeParse(id).success) {
+      return NextResponse.json({ message: "Invalid transaction ID." }, { status: 400 });
+    }
     const body: unknown = await request.json();
     const parsed = transactionInputSchema.safeParse(body);
     if (!parsed.success) {
@@ -51,6 +55,9 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
 
   try {
     const { id } = await context.params;
+    if (!z.uuid().safeParse(id).success) {
+      return NextResponse.json({ message: "Invalid transaction ID." }, { status: 400 });
+    }
     const rows = await query(
       "DELETE FROM transactions WHERE id = $1::uuid AND user_id = $2 RETURNING id::text AS id",
       [id, userId],
