@@ -140,10 +140,10 @@ Mobile Lighthouse results from the hosted preview:
 | Public landing page | 99 | 100 | 100 | 60 |
 | Protected dashboard | 96 | 100 | 100 | 60 |
 
-The preview's SEO audit reports `X-Robots-Tag: noindex`, which is expected for a preview deployment. Re-run the public landing-page Lighthouse audit on production after release. After the landing-page color adjustments, a fresh Chrome DevTools CSS Overview capture no longer displayed a Contrast issues section. The dashboard's remaining low-contrast combinations were also adjusted: workspace labels and helper text now use darker slate text, navigation number badges use darker text, and the primary dashboard action uses a darker green background. Recheck the dashboard and other authenticated workspace views after the latest preview finishes deploying.
+The preview's SEO audit reports `X-Robots-Tag: noindex`, which is expected for a preview deployment. Re-run the public landing-page Lighthouse audit on production after release. After the landing-page color adjustments, a fresh Chrome DevTools CSS Overview capture no longer displayed a Contrast issues section. The dashboard's remaining low-contrast combinations were also adjusted: workspace labels and helper text now use darker slate text, navigation number badges use darker text, and the primary dashboard action uses a darker green background. A fresh CSS Overview capture on `/dashboard` no longer displayed the Contrast issues section. Repeat the check on Transactions, Budgets, and Profile before final release.
 
 ## Known issues and opportunities
 
 - Automated integration tests for authentication and user-ownership boundaries have not yet been added.
-- Repeat the Chrome DevTools CSS Overview check on the authenticated workspace views and run mobile Lighthouse on the production deployment before marking release verification complete.
+- Repeat the Chrome DevTools CSS Overview check on Transactions, Budgets, and Profile, then run mobile Lighthouse on the production deployment before marking release verification complete.
 - Add CSV export, recurring transactions, and more detailed spending trends as future enhancements.
