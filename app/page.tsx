@@ -5,6 +5,8 @@ import StatCard from "@/components/StatCard";
 export const metadata: Metadata = {
   title: "Personal finance, made clear",
   description: "SpendSmart helps people track income, understand spending, and plan monthly budgets with confidence.",
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
 };
 
 const features = [
