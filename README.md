@@ -6,6 +6,10 @@ SpendSmart is a personal finance workspace for people who want a simpler way to 
 
 SpendSmart is designed for everyday earners, students, and households who want a practical monthly view of their finances without needing a complex accounting system. Its core value is a clear routine: record transactions, set category limits, and review the month.
 
+## Team members
+
+- Herwin Vincent Gaela
+
 ## Features
 
 - Email/password sign-up and login using Auth.js v5 Credentials.
@@ -69,6 +73,16 @@ vercel integration add neon --name spendsmart-db --meta region=sin1 --billing-pl
 
 The integration connects Neon to the linked SpendSmart Vercel project and adds the database connection environment variables. Ensure `DATABASE_URL`, `AUTH_SECRET`, and `AUTH_TRUST_HOST=true` are present for Development, Preview, and Production. For local setup, pull the linked environment with `vercel env pull .env.local`. After the database is connected, apply the schema with `npm run db:setup`. Preview deployments are created for feature branches; merge reviewed work to `main` for production.
 
+## Grader access
+
+SpendSmart uses Auth.js v5 Credentials with email and password. No shared test account is required because public registration is available:
+
+1. Open the production application URL provided with the Canvas submission.
+2. Select **Create free account**, register with an email address, and sign in.
+3. Add or edit transactions from **Transactions**.
+4. Create a monthly category limit from **Budgets** and check the spending and remaining amounts.
+5. Review the monthly totals on **Dashboard** and update the display name from **Profile**.
+
 ## Route map
 
 | Route | Access | Purpose |
@@ -103,24 +117,33 @@ Amounts are represented in minor currency units (centavos) as integers. The API 
 - `transactions`: user owner, description, positive amount in centavos, income/expense type, category, date.
 - `budgets`: user owner, category, month, positive limit in centavos. One budget per user/category/month.
 
-See `db/schema.sql` for the complete PostgreSQL schema and indexes. Run `npm run db:setup` after connecting Neon to create the tables.
+See `db/schema.sql` for the complete PostgreSQL schema and indexes. The schema has been applied to the project's connected Neon database. A fresh environment must run `npm run db:setup` after setting `DATABASE_URL`.
 
 ## Quality checks
 
-```bash
-npm run lint
-npm run build
-```
+The following checks have passed on the feature branch:
 
-Manually verify registration/login/logout, protected routes, transaction CRUD, budget CRUD, profile updates, mobile navigation, and empty/error states. Run Lighthouse in Chrome DevTools using mobile emulation and record Performance, Accessibility, Best Practices, and SEO scores before final submission.
+- `npm ci` completed with zero reported vulnerabilities.
+- `npm run db:setup` applied the schema successfully.
+- `/api/health` returned `status: ok` and `database: connected`.
+- `npm run lint` passed.
+- `npm run build` passed.
+- Registration, login, sign-out, and protected-route redirect were verified.
+- Transaction create, read, update, and delete were verified against Neon.
+- Budget create, read, update, and delete were verified; spending and remaining totals recalculated from transactions.
+- Profile load and update were verified locally and on the hosted preview.
+
+Mobile Lighthouse results from the hosted preview:
+
+| Page | Performance | Accessibility | Best Practices | SEO |
+|---|---:|---:|---:|---:|
+| Public landing page | 99 | 100 | 100 | 60 |
+| Protected dashboard | 96 | 100 | 100 | 60 |
+
+The preview's SEO audit reports `X-Robots-Tag: noindex`, which is expected for a preview deployment. Re-run the public landing-page Lighthouse audit on production after release. A separate WCAG AA/AAA contrast review using Chrome DevTools CSS Overview is still required.
 
 ## Known issues and opportunities
 
-- The schema must be applied to the connected Neon database before registration and API operations can use real persistence.
-- Add automated integration tests for authentication and user-ownership boundaries.
+- Automated integration tests for authentication and user-ownership boundaries have not yet been added.
+- Run the final WCAG AA/AAA contrast review and repeat mobile Lighthouse on the production deployment before marking release verification complete.
 - Add CSV export, recurring transactions, and more detailed spending trends as future enhancements.
-- Run a final WCAG AA/AAA contrast review and mobile Lighthouse audit before release.
-
-## Project maintainer
-
-- Herwin Vincent Gaela
